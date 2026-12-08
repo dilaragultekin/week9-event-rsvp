@@ -49,10 +49,12 @@ two variables the app stops at start-up with "Missing Supabase configuration".
 
 ## Database setup
 
-Run every file in [`supabase/migrations/`](supabase/migrations) **in filename order**, either:
+Create the tables, rules and triggers in your Supabase project, either:
 
-- **Supabase CLI:** `supabase link --project-ref <ref>` then `supabase db push`, or
-- **Dashboard:** SQL Editor → paste each file → Run, oldest first.
+- **Dashboard (easiest):** SQL Editor → New query → paste the whole of
+  [`supabase/setup-all.sql`](supabase/setup-all.sql) → Run. It is every migration in order.
+- **Supabase CLI:** `supabase link --project-ref <ref>` then `supabase db push`
+  (applies [`supabase/migrations/`](supabase/migrations) in filename order).
 
 The first three files are Bolt's original schema; the last five (`2026120814xxxx_*`) are the fixes
 described in the write-up. **If you reuse the database Bolt created, you still have to apply those
