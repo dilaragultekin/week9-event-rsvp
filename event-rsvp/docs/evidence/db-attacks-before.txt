@@ -2,6 +2,7 @@ applied 20261208125946_create_events_and_rsvps_tables.sql
 applied 20261208130012_add_events_rsvps_policies.sql
 applied 20261208130021_add_rsvps_triggers.sql
 
+# Attacks (should FAIL after the fixes)
 ## 1. Anyone (role anon) can read every attendee's email
   SELECT name, email FROM rsvps;
     Alice <alice@example.com>
@@ -24,3 +25,17 @@ applied 20261208130021_add_rsvps_triggers.sql
   session A (Dan): accepted
   session B (Eve): accepted
     result: 2 yes for capacity 1
+
+# Normal app flow as anon (should PASS)
+  PASS  create an event
+  PASS  list events
+  PASS  edit an event
+  PASS  RSVP yes
+  PASS  RSVP no
+  PASS  list attendees (no email)
+  PASS  count yes vs capacity
+  PASS  same email again -> duplicate
+  PASS  fill up, then 'Event full'
+  PASS  'no' still allowed when full
+  PASS  delete an event (cascades RSVPs)
+  app flow: 11 passed, 0 failed

@@ -21,4 +21,8 @@ for f in "$ROOT"/supabase/migrations/*.sql; do
   echo "applied $(basename "$f")"
 done
 echo
+echo "# Attacks (should FAIL after the fixes)"
 bash "$HERE/attacks.sh" $DB
+echo
+echo "# Normal app flow as anon (should PASS)"
+bash "$HERE/app-flow.sh" $DB

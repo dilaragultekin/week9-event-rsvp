@@ -1,0 +1,47 @@
+applied 20261208125946_create_events_and_rsvps_tables.sql
+applied 20261208130012_add_events_rsvps_policies.sql
+applied 20261208130021_add_rsvps_triggers.sql
+applied 20261208140000_rsvps_insert_only.sql
+applied 20261208140100_hide_attendee_emails.sql
+applied 20261208140200_lock_event_row_for_capacity.sql
+applied 20261208140300_capacity_not_below_attendees.sql
+applied 20261208140400_reject_rsvps_to_past_events.sql
+
+# Attacks (should FAIL after the fixes)
+## 1. Anyone (role anon) can read every attendee's email
+  SELECT name, email FROM rsvps;
+    ERROR:  permission denied for table rsvps
+
+## 2. Anyone can overwrite someone else's RSVP by reusing their email (what the app's upsert does)
+  INSERT ... ON CONFLICT (event_id,email) DO UPDATE  as  'Mallory' with alice@example.com, status no
+    ERROR:  permission denied for table rsvps
+
+## 3. Capacity can be lowered below the confirmed attendees
+  event has 2 yes; UPDATE events SET capacity = 1
+    ERROR:  Capacity cannot be lower than the 2 people who are already going.
+    CONTEXT:  PL/pgSQL function capacity_not_below_attendees() line 7 at RAISE
+  yes-attendees vs capacity:
+    2 yes / capacity 2
+
+## 4. RSVP 'yes' to an event that already happened
+    ERROR:  This event has already taken place, so RSVPs are closed.
+    CONTEXT:  PL/pgSQL function enforce_capacity() line 15 at RAISE
+
+## 5. Race: two 'yes' RSVPs for the LAST spot (capacity 1) at the same time
+  session A (Dan): accepted
+  session B (Eve): ERROR: Event full: this event has reached its capacity of 1 yes-attendees. CONTEXT: PL/pgSQL function enforce_capacity() line 25 at RAISE
+    result: 1 yes for capacity 1
+
+# Normal app flow as anon (should PASS)
+  PASS  create an event
+  PASS  list events
+  PASS  edit an event
+  PASS  RSVP yes
+  PASS  RSVP no
+  PASS  list attendees (no email)
+  PASS  count yes vs capacity
+  PASS  same email again -> duplicate
+  PASS  fill up, then 'Event full'
+  PASS  'no' still allowed when full
+  PASS  delete an event (cascades RSVPs)
+  app flow: 11 passed, 0 failed
