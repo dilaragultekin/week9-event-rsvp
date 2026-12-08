@@ -164,14 +164,20 @@ export default function EventDetailPage({ eventId, onBack }: Props) {
           Let the organizer know if you can make it.
         </p>
         <div className="mt-5">
-          <RsvpForm
-            event={event}
-            existing={null}
-            onSubmit={async (input) => {
-              await createRsvp({ event_id: event.id, ...input });
-              await load();
-            }}
-          />
+          {past ? (
+            <p className="rounded-lg bg-slate-50 border border-slate-200 px-4 py-3 text-sm text-slate-600">
+              This event has already taken place, so RSVPs are closed.
+            </p>
+          ) : (
+            <RsvpForm
+              event={event}
+              existing={null}
+              onSubmit={async (input) => {
+                await createRsvp({ event_id: event.id, ...input });
+                await load();
+              }}
+            />
+          )}
         </div>
       </div>
 

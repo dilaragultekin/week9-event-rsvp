@@ -24,7 +24,7 @@ export function toDatetimeLocalValue(iso: string): string {
 }
 
 export function friendlyDbError(message: string): string {
-  if (message.includes('Event full')) return message;
+  if (message.includes('Event full') || message.includes('already taken place')) return message;
   if (message.includes('duplicate key')) {
     return 'This email has already RSVPed to this event. To change an RSVP, please contact the organizer.';
   }
