@@ -1,0 +1,26 @@
+applied 20261208125946_create_events_and_rsvps_tables.sql
+applied 20261208130012_add_events_rsvps_policies.sql
+applied 20261208130021_add_rsvps_triggers.sql
+
+## 1. Anyone (role anon) can read every attendee's email
+  SELECT name, email FROM rsvps;
+    Alice <alice@example.com>
+    Bob <bob@example.com>
+
+## 2. Anyone can overwrite someone else's RSVP by reusing their email (what the app's upsert does)
+  INSERT ... ON CONFLICT (event_id,email) DO UPDATE  as  'Mallory' with alice@example.com, status no
+    stored: Mallory <alice@example.com> no
+
+## 3. Capacity can be lowered below the confirmed attendees
+  event has 2 yes; UPDATE events SET capacity = 1
+    capacity now 1
+  yes-attendees vs capacity:
+    2 yes / capacity 1
+
+## 4. RSVP 'yes' to an event that already happened
+    accepted: Carol yes
+
+## 5. Race: two 'yes' RSVPs for the LAST spot (capacity 1) at the same time
+  session A (Dan): accepted
+  session B (Eve): accepted
+    result: 2 yes for capacity 1
