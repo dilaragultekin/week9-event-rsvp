@@ -48,8 +48,10 @@ f069480 fix(privacy): stop exposing attendee emails to every visitor
    Download button and committed it unchanged ([`8a3e2f5`](https://github.com/dilaragultekin/week9-event-rsvp/commit/8a3e2f5)).
 
 **Does it meet the minimum scope?** Yes. All the features are there, the export passes
-`npm run typecheck`, `npm run lint` and `npm run build` with no errors, and Bolt reported that its
-own capacity test against the database passed. What was missing was the **README / local-run instructions** (asked for in the prompt):
+`npm run typecheck`, `npm run lint` and `npm run build` with no errors, Bolt reported that its own
+capacity test against the database passed, and it runs in Bolt's preview: after one "yes" on a
+capacity-1 event the page shows **"Event full"** and disables the button
+([screenshot](docs/evidence/bolt-preview-event-full.png)). What was missing was the **README / local-run instructions** (asked for in the prompt):
 the export had none, so I wrote [`README.md`](README.md).
 
 ---
@@ -126,7 +128,8 @@ page shows "RSVPs are closed" instead of the form.
 - **No README** although the prompt asked for local-run instructions → wrote
   [`README.md`](README.md) with prerequisites (incl. Vite 7's Node 20.19+ requirement), install,
   environment variables, one-file database setup and run ([`4f9d312`](https://github.com/dilaragultekin/week9-event-rsvp/commit/4f9d312)).
-- **UI promised a waitlist** ("join the waitlist if one exists") that does not exist → removed
+- **UI promised a waitlist** ("join the waitlist if one exists") that does not exist — visible in
+  Bolt's preview ([screenshot](docs/evidence/bolt-preview-event-full.png)) → removed
   ([`b436d74`](https://github.com/dilaragultekin/week9-event-rsvp/commit/b436d74)).
 
 **Not changed (by design):** anyone can still create, edit and delete events, because the prompt
