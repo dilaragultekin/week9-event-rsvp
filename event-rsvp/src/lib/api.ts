@@ -102,7 +102,11 @@ export async function fetchRsvps(eventId: string): Promise<Rsvp[]> {
   return (data ?? []) as Rsvp[];
 }
 
-export async function upsertRsvp(input: {
+/**
+ * Create an RSVP. Insert-only: an upsert on (event_id, email) let anyone who knew an attendee's
+ * email overwrite that attendee's RSVP. A repeat RSVP now fails with a duplicate-key error.
+ */
+export async function createRsvp(input: {
   event_id: string;
   name: string;
   email: string;
@@ -110,7 +114,7 @@ export async function upsertRsvp(input: {
 }): Promise<Rsvp> {
   const { data, error } = await supabase
     .from('rsvps')
-    .upsert(input, { onConflict: 'event_id,email' })
+    .insert(input)
     .select()
     .single();
 

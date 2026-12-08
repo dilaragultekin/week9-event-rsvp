@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { ArrowLeft, CalendarDays, CheckCircle2, Loader2, MapPin, Pencil, Users, XCircle } from 'lucide-react';
 import EventForm from '@/components/EventForm';
 import RsvpForm from '@/components/RsvpForm';
-import { fetchEvent, fetchRsvps, updateEvent, upsertRsvp } from '@/lib/api';
+import { createRsvp, fetchEvent, fetchRsvps, updateEvent } from '@/lib/api';
 import { formatDateTime, isPast } from '@/lib/format';
 import type { EventWithCounts, Rsvp } from '@/lib/types';
 
@@ -168,7 +168,7 @@ export default function EventDetailPage({ eventId, onBack }: Props) {
             event={event}
             existing={null}
             onSubmit={async (input) => {
-              await upsertRsvp({ event_id: event.id, ...input });
+              await createRsvp({ event_id: event.id, ...input });
               await load();
             }}
           />

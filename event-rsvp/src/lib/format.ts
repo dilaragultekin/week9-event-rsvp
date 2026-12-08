@@ -26,7 +26,7 @@ export function toDatetimeLocalValue(iso: string): string {
 export function friendlyDbError(message: string): string {
   if (message.includes('Event full')) return message;
   if (message.includes('duplicate key')) {
-    return 'Someone has already RSVPed with this email for this event.';
+    return 'This email has already RSVPed to this event. To change an RSVP, please contact the organizer.';
   }
   if (message.includes('Failed to fetch') || message.includes('fetch')) {
     return 'Could not reach the server. Please check your connection and try again.';
