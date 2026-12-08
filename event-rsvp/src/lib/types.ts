@@ -10,11 +10,11 @@ export interface EventItem {
   created_at: string;
 }
 
+/** An RSVP as the public API returns it: the attendee's email is never readable. */
 export interface Rsvp {
   id: string;
   event_id: string;
   name: string;
-  email: string;
   status: RsvpStatus;
   created_at: string;
 }

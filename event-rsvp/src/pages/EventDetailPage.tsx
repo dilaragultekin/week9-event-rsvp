@@ -194,7 +194,6 @@ export default function EventDetailPage({ eventId, onBack }: Props) {
                     </span>
                     <span>
                       <span className="font-medium text-slate-900">{r.name}</span>
-                      <span className="block text-xs text-slate-500">{r.email}</span>
                     </span>
                   </li>
                 ))}
@@ -213,7 +212,6 @@ export default function EventDetailPage({ eventId, onBack }: Props) {
                     </span>
                     <span>
                       <span className="font-medium text-slate-700">{r.name}</span>
-                      <span className="block text-xs text-slate-500">{r.email}</span>
                     </span>
                   </li>
                 ))}

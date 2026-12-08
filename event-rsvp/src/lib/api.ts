@@ -1,6 +1,10 @@
 import { supabase } from './supabase';
 import type { EventItem, EventWithCounts, Rsvp, RsvpStatus } from './types';
 
+// Columns the public API may read from `rsvps`. `email` is write-only (see migration
+// 20261208140100_hide_attendee_emails.sql), so never select it.
+const PUBLIC_RSVP_COLUMNS = 'id, event_id, name, status, created_at';
+
 function message(error: unknown): string {
   if (error && typeof error === 'object' && 'message' in error) {
     return String((error as { message: unknown }).message);
@@ -94,7 +98,7 @@ export async function deleteEvent(id: string): Promise<void> {
 export async function fetchRsvps(eventId: string): Promise<Rsvp[]> {
   const { data, error } = await supabase
     .from('rsvps')
-    .select('*')
+    .select(PUBLIC_RSVP_COLUMNS)
     .eq('event_id', eventId)
     .order('created_at', { ascending: true });
 
@@ -115,7 +119,7 @@ export async function createRsvp(input: {
   const { data, error } = await supabase
     .from('rsvps')
     .insert(input)
-    .select()
+    .select(PUBLIC_RSVP_COLUMNS)
     .single();
 
   if (error) throw new Error(message(error));
