@@ -67,7 +67,7 @@ export default function RsvpForm({ event, existing, onSubmit }: Props) {
       {full && (
         <div className="rounded-lg bg-amber-50 border border-amber-200 px-4 py-3 text-sm text-amber-800">
           Event full — this event has reached its capacity of {event.capacity} attendees. You can
-          still RSVP "No" or join the waitlist if one exists.
+          still let the organizer know you can't make it.
         </div>
       )}
 
